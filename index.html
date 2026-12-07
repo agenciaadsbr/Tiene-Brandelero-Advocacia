@@ -57,6 +57,7 @@ p{margin:0}
 h1,h2,h3{margin:0;font-family:var(--serif);font-weight:450;letter-spacing:-.015em;line-height:1.08;font-variation-settings:"opsz" 120;text-wrap:balance}
 h3{font-variation-settings:"opsz" 32}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+.hide-m{display:none}@media (min-width:900px){.hide-m{display:inline}}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 .sec{position:relative;padding:clamp(80px,10vw,136px) 0;overflow-x:clip}
@@ -154,6 +155,38 @@ h3{font-variation-settings:"opsz" 32}
 }
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 
+/* ======== Celular: imagem do hero como fundo + textos centralizados ======== */
+@media (max-width:899px){
+  .hero-g{padding-top:300px}
+  .hero-g>div{position:relative;z-index:1;text-align:center}
+  .hero-vis{position:absolute;left:0;right:0;top:0;height:600px;margin:0!important;z-index:0;opacity:1;animation:none}
+  .hero-vis::before,.hero-card{display:none}
+  .hero-vis .frame{height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  .hero-vis .frame picture{display:block;height:100%}
+  .hero-vis .frame img{object-position:46% 30%}
+  .hero-vis .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,21,21,.55) 0%,rgba(21,21,21,.12) 16%,rgba(21,21,21,.22) 34%,rgba(21,21,21,.8) 56%,var(--char) 88%)}
+  .hero .sub{margin-left:auto;margin-right:auto}
+  .hero .acts{justify-content:center}
+  .selos{justify-items:center}
+  .eyebrow{font-size:11.5px;letter-spacing:.13em;gap:10px;text-align:center}
+  .eyebrow::before,.eyebrow::after{width:18px;flex:none}
+  .eyebrow::after{content:"";height:1.5px;background:var(--gold-grad)}
+  .sec .eyebrow,.hero .eyebrow{justify-content:center}
+  .sec .eyebrow{display:flex}
+  .sec h2,.sec .lead,.sec .small,.situ-nota,.chk-hint,.mat h2,.sobre-txt,.form h3,.form>.small{text-align:center}
+  .lead{margin-left:auto;margin-right:auto}
+  .nota-legal{justify-content:center;text-align:center}
+  .chk-res{text-align:center}
+  .crit>div{text-align:center}.crit .ico{margin:0 auto}
+  .eq .card{text-align:center}.eq .card .ico{margin:0 auto}
+  .eq .res{flex-direction:column;text-align:center}
+  .volta .acts,.mat .acts{justify-content:center}
+  .mat-sit li{text-align:center;justify-items:center}
+  .valores{justify-content:center}
+  .tabs{display:flex;margin-left:auto;margin-right:auto;width:max-content}
+  .rod{text-align:center}.rod .marca img{margin:0 auto}
+}
+
 /* Revelação ao rolar */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
 .js .rv.in{opacity:1;transform:none}
@@ -222,7 +255,7 @@ h3{font-variation-settings:"opsz" 32}
 <section class="hero" id="topo" aria-labelledby="h-hero">
   <div class="wrap hero-g">
     <div>
-      <span class="eyebrow fade" style="animation-delay:.05s">Direito Previdenciário · PR e SC</span>
+      <span class="eyebrow fade" style="animation-delay:.05s">Direito Previdenciário<span class="hide-m">&nbsp;· PR e SC</span></span>
       <h1 id="h-hero"><span class="l"><span>Ficou com sequela após um acidente?</span></span><span class="l"><span class="gold-text">Conheça o auxílio-acidente.</span></span></h1>
       <p class="sub fade" style="animation-delay:.45s">Um benefício do INSS que, em determinadas situações, pode ser devido <strong>mesmo para quem já voltou a trabalhar</strong> — desde que preenchidos os requisitos legais.</p>
       <div class="acts fade" style="animation-delay:.6s">
